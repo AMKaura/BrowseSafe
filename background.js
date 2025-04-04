@@ -3,6 +3,6 @@ chrome.webNavigation.onCompleted.addListener(
       await chrome.action.openPopup();
     },
     { url: [
-      { urlMatches: 'https://example.org/' },
+      { urlMatches: '.*' },//https://example.org/
     ] },
   );
