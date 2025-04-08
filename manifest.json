@@ -9,13 +9,12 @@
     "128": "BrowseSafe.png"
     },
     "permissions": ["webNavigation","scripting"],
+    "host_permissions": ["<all_urls>"],
     "content_scripts": [
         {
             "matches": [ "<all_urls>"],
-            "js" : ["content.js"]
+            "js" : ["content.js"],
+            "run_at": "document_idle"
         }
-    ],
-    "action": { "default_popup": "popup.html" },
-    "background": { "service_worker": "background.js" }
-    
+    ] 
 }
