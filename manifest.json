@@ -3,8 +3,18 @@
     "description": "Test Extension",
     "version": "1.0",
     "manifest_version": 3,
-  
-    "permissions": ["webNavigation"],
+    "icons": {
+    "16": "BrowseSafe.png",
+    "48": "BrowseSafe.png",
+    "128": "BrowseSafe.png"
+    },
+    "permissions": ["webNavigation","scripting"],
+    "content_scripts": [
+        {
+            "matches": [ "<all_urls>"],
+            "js" : ["content.js"]
+        }
+    ],
     "action": { "default_popup": "popup.html" },
     "background": { "service_worker": "background.js" }
     
