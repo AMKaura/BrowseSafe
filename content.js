@@ -1,27 +1,39 @@
-function createPopup(message, isSafe) {
+function createPopup(message, type) {
   const popup = document.createElement('div');
   popup.textContent = `BrowseSafe: ${message}`;
   popup.style.position = 'fixed';
-  popup.style.bottom = '20px';
+  popup.style.top = '20px';
   popup.style.right = '20px';
   popup.style.zIndex = '10000';
-  popup.style.backgroundColor = isSafe ? '#d4edda' : '#f8d7da';
-  popup.style.color = isSafe ? '#155724' : '#721c24';
-  popup.style.border = '1px solid ' + (isSafe ? '#c3e6cb' : '#f5c6cb');
   popup.style.borderRadius = '8px';
   popup.style.padding = '12px 20px';
   popup.style.fontFamily = 'Arial, sans-serif';
   popup.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
   popup.style.transition = 'opacity 0.3s ease-in-out';
-  
+
+  // Style based on type: 'safe', 'unsafe', 'warning'
+  if (type === 'safe') {
+    popup.style.backgroundColor = '#d4edda';
+    popup.style.color = '#155724';
+    popup.style.border = '1px solid #c3e6cb';
+  } else if (type === 'unsafe') {
+    popup.style.backgroundColor = '#f8d7da';
+    popup.style.color = '#721c24';
+    popup.style.border = '1px solid #f5c6cb';
+  } else if (type === 'warning') {
+    popup.style.backgroundColor = '#fff3cd';
+    popup.style.color = '#856404';
+    popup.style.border = '1px solid #ffeeba';
+  }
+
   document.body.appendChild(popup);
-  
+
   setTimeout(() => {
     popup.style.opacity = '0';
     setTimeout(() => popup.remove(), 500);
   }, 4000);
 }
-  
+
 // Safety logic
 const isHTTPS = window.location.protocol === 'https:';
 
