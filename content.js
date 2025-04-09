@@ -7,7 +7,7 @@ function createPopup(message, type) {
   popup.style.zIndex = '10000';
   popup.style.borderRadius = '8px';
   popup.style.padding = '12px 20px';
-  popup.style.fontFamily = 'Arial, sans-serif';
+  popup.style.fontFamily = 'Segoe UI';//'Arial, sans-serif';
   popup.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
   popup.style.transition = 'opacity 0.3s ease-in-out';
 
@@ -24,6 +24,8 @@ function createPopup(message, type) {
     popup.style.backgroundColor = '#fff3cd';
     popup.style.color = '#856404';
     popup.style.border = '1px solid #ffeeba';
+  } else {
+    //Glyphs
   }
 
   document.body.appendChild(popup);
