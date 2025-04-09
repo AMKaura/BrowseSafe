@@ -25,7 +25,10 @@ function createPopup(message, type) {
     popup.style.color = '#856404';
     popup.style.border = '1px solid #ffeeba';
   } else {
-    //Glyphs
+    //IDN homoglyphs & Non-breaking or invisible characters
+    popup.style.backgroundColor = '#fff3cd';
+    popup.style.color = '#856404';
+    popup.style.border = '1px solid #ffeeba';
   }
 
   document.body.appendChild(popup);
@@ -36,11 +39,28 @@ function createPopup(message, type) {
   }, 4000);
 }
 
+// Function to detect homoglyphs and invisibles
+function containsHomoglyphsOrInvisibles(domain) {
+  const homoglyphRegex = /[\u0370-\u03FF\u0400-\u04FF]/; // Greek & Cyrillic
+  const invisibleRegex = /[\u200B\u200C\u200D\u2060\uFEFF\u202D\u202E]/;
+
+  return {
+    hasHomoglyphs: homoglyphRegex.test(domain),
+    hasInvisibles: invisibleRegex.test(domain)
+  };
+}
+
 // Safety logic
+const domain = new URL(window.location.href).hostname;
+const result = containsHomoglyphsOrInvisibles(domain);
 const isHTTPS = window.location.protocol === 'https:';
 
 if (!isHTTPS) {
   createPopup("This site is using HTTP — your connection may not be secure.", 'warning');
+} else if (result.hasHomoglyphs) {
+  createPopup("Suspicious domain detected: contains IDN homoglyphs.", 'warning');
+} else if (result.hasInvisibles) {
+  createPopup("Suspicious domain: contains invisible or non-breaking characters.", 'warning');
 } else {
   const isSafe = Math.random() > 0.5; // Placeholder logic
   createPopup(isSafe ? "Safe" : "Not Safe", isSafe ? 'safe' : 'unsafe');
