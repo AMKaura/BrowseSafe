@@ -21,15 +21,11 @@ function createPopup(message, type) {
     popup.style.color = '#721c24';
     popup.style.border = '1px solid #f5c6cb';
   } else if (type === 'warning') {
-    popup.style.backgroundColor = '#fff3cd';
-    popup.style.color = '#856404';
-    popup.style.border = '1px solid #ffeeba';
-  } else {
     // Default: alert
     popup.style.backgroundColor = '#fff3cd';
     popup.style.color = '#856404';
     popup.style.border = '1px solid #ffeeba';
-  }
+  } 
 
   document.body.appendChild(popup);
 
