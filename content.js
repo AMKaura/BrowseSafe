@@ -69,15 +69,15 @@ if (!isHTTPS) {
 
 // Show homoglyph/invisible character warnings
 if (result.hasHomoglyphs) {
-  createPopup("Suspicious domain: contains IDN homoglyphs.", 'warning');
+  createPopup("Suspicious domain — contains IDN homoglyphs.", 'warning');
 }
 
 if (result.hasInvisibles) {
-  createPopup("Suspicious domain: contains invisible or non-breaking characters.", 'warning');
+  createPopup("Suspicious domain — contains invisible or non-breaking characters.", 'warning');
 }
 
 // If no red flags, show safe/unsafe message (placeholder for real safety logic)
 if (isHTTPS && !result.hasHomoglyphs && !result.hasInvisibles) {
-  const isSafe = Math.random() > 0.5; // Placeholder until you add real analysis
+  const isSafe = Math.random() > 0.5; // Placeholder for API call logic
   createPopup(isSafe ? "Safe" : "Not Safe", isSafe ? 'safe' : 'unsafe');
 }

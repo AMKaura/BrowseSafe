@@ -1,7 +1,7 @@
 {
     "name": "BrowseSafe",
     "description": "Test Extension",
-    "version": "1.1",
+    "version": "0.2",
     "manifest_version": 3,
     "icons": {
     "16": "BrowseSafe.png",
