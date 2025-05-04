@@ -79,6 +79,7 @@ if (result.hasInvisibles) {
 
 // If no red flags, show safe/unsafe message (placeholder for real safety logic)
 if (isHTTPS && !result.hasHomoglyphs && !result.hasInvisibles) {
-  const isSafe = Math.random() > 0.5; // Placeholder for API call logic
+  //put in Math.random() for demo purposes
+  const isSafe = 1 > 0.5; // Placeholder for API call logic 
   createPopup(isSafe ? "Safe" : "Not Safe", isSafe ? 'safe' : 'unsafe');
 }
