@@ -2,7 +2,8 @@ function createPopup(message, type) {
   const popup = document.createElement('div');
   popup.textContent = `BrowseSafe: ${message}`;
   popup.style.position = 'fixed';
-  popup.style.top = '20px';
+  //positioning
+  popup.style.bottom = '20px';
   popup.style.right = '20px';
   popup.style.zIndex = '10000';
   popup.style.borderRadius = '8px';
