@@ -4,7 +4,7 @@ function createPopup(message, type) {
   popup.style.position = 'fixed';
   //positioning
   popup.style.bottom = '20px';
-  popup.style.right = '20px';
+  popup.style.left = '20px';
   popup.style.zIndex = '10000';
   popup.style.borderRadius = '8px';
   popup.style.padding = '12px 20px';
