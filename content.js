@@ -45,6 +45,7 @@ function decodeDomain(domain) {
     .join('.');
 }
 
+// Detect homoglyphs and invisible characters
 function containsHomoglyphsOrInvisibles(domain) {
   const homoglyphRegex = /[\u0370-\u03FF\u0400-\u04FF]/; // Greek & Cyrillic
   const invisibleRegex = /[\u200B\u200C\u200D\u2060\uFEFF\u202D\u202E]/;
@@ -55,31 +56,61 @@ function containsHomoglyphsOrInvisibles(domain) {
   };
 }
 
-// --- Main logic
-const rawDomain = new URL(window.location.href).hostname;
-const unicodeDomain = decodeDomain(rawDomain);
-const result = containsHomoglyphsOrInvisibles(unicodeDomain);
+// Google Safe Browsing API call
+async function checkIfUrlIsSafe(url) {
+  const API_KEY = 'YOUR_API_KEY'; // Replace with actual key
 
-//http vs https
-const isHTTPS = window.location.protocol === 'https:';
+  const body = {
+    client: {
+      clientId: "browseSafe",
+      clientVersion: "1.0"
+    },
+    threatInfo: {
+      threatTypes: ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE"],
+      platformTypes: ["ANY_PLATFORM"],
+      threatEntryTypes: ["URL"],
+      threatEntries: [{ url }]
+    }
+  };
 
-// Show warning for insecure HTTP
-if (!isHTTPS) {
-  createPopup("This site is using HTTP — your connection may not be secure.", 'warning');
+  try {
+    const response = await fetch(`https://safebrowsing.googleapis.com/v4/threatMatches:find?key=${API_KEY}`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json' }
+    });
+
+    const data = await response.json();
+    return !data.matches || data.matches.length === 0;
+
+  } catch (error) {
+    console.error("BrowseSafe API Error:", error);
+    return false; // Treat as unsafe on failure
+  }
 }
 
-// Show homoglyph/invisible character warnings
-if (result.hasHomoglyphs) {
-  createPopup("Suspicious domain — contains IDN homoglyphs.", 'warning');
-}
+// --- Main logic ---
+(async () => {
+  const url = window.location.href;
+  const rawDomain = new URL(url).hostname;
+  const unicodeDomain = decodeDomain(rawDomain);
+  const result = containsHomoglyphsOrInvisibles(unicodeDomain);
+  const isHTTPS = window.location.protocol === 'https:';
 
-if (result.hasInvisibles) {
-  createPopup("Suspicious domain — contains invisible or non-breaking characters.", 'warning');
-}
+  if (!isHTTPS) {
+    createPopup("This site is using HTTP — your connection may not be secure.", 'warning');
+  }
 
-// If no red flags, show safe/unsafe message (placeholder for real safety logic)
-if (isHTTPS && !result.hasHomoglyphs && !result.hasInvisibles) {
-  //put in Math.random() for demo purposes
-  const isSafe = 1 > 0.5; // Placeholder for API call logic 
-  createPopup(isSafe ? "Safe" : "Not Safe", isSafe ? 'safe' : 'unsafe');
-}
+  if (result.hasHomoglyphs) {
+    createPopup("Suspicious domain — contains IDN homoglyphs.", 'warning');
+  }
+
+  if (result.hasInvisibles) {
+    createPopup("Suspicious domain — contains invisible or non-breaking characters.", 'warning');
+  }
+
+  if (isHTTPS && !result.hasHomoglyphs && !result.hasInvisibles) {
+    const isSafe = await checkIfUrlIsSafe(url);
+    createPopup(isSafe ? "This site appears safe." : "Warning: This site may be dangerous.", isSafe ? 'safe' : 'unsafe');
+  }
+})();
